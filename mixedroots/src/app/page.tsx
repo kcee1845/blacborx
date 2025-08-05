@@ -1,103 +1,189 @@
-import Image from "next/image";
+import { getServerSession } from 'next-auth'
+import { authOptions } from '@/lib/auth'
+import { redirect } from 'next/navigation'
+import Link from 'next/link'
+import { Globe, Users, MessageCircle, MapPin } from 'lucide-react'
+import ReactCountryFlag from 'react-country-flag'
 
-export default function Home() {
+export default async function Home() {
+  const session = await getServerSession(authOptions)
+  
+  if (session) {
+    redirect('/dashboard')
+  }
+
   return (
-    <div className="font-sans grid grid-rows-[20px_1fr_20px] items-center justify-items-center min-h-screen p-8 pb-20 gap-16 sm:p-20">
-      <main className="flex flex-col gap-[32px] row-start-2 items-center sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={180}
-          height={38}
-          priority
-        />
-        <ol className="font-mono list-inside list-decimal text-sm/6 text-center sm:text-left">
-          <li className="mb-2 tracking-[-.01em]">
-            Get started by editing{" "}
-            <code className="bg-black/[.05] dark:bg-white/[.06] font-mono font-semibold px-1 py-0.5 rounded">
-              src/app/page.tsx
-            </code>
-            .
-          </li>
-          <li className="tracking-[-.01em]">
-            Save and see your changes instantly.
-          </li>
-        </ol>
-
-        <div className="flex gap-4 items-center flex-col sm:flex-row">
-          <a
-            className="rounded-full border border-solid border-transparent transition-colors flex items-center justify-center bg-foreground text-background gap-2 hover:bg-[#383838] dark:hover:bg-[#ccc] font-medium text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 sm:w-auto"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={20}
-              height={20}
-            />
-            Deploy now
-          </a>
-          <a
-            className="rounded-full border border-solid border-black/[.08] dark:border-white/[.145] transition-colors flex items-center justify-center hover:bg-[#f2f2f2] dark:hover:bg-[#1a1a1a] hover:border-transparent font-medium text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 w-full sm:w-auto md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Read our docs
-          </a>
+    <div className="min-h-screen bg-gradient-to-br from-blue-50 via-white to-purple-50">
+      {/* Header */}
+      <header className="px-4 lg:px-6 h-16 flex items-center border-b bg-white/80 backdrop-blur-sm">
+        <div className="flex items-center space-x-2">
+          <Globe className="h-8 w-8 text-blue-600" />
+          <span className="text-2xl font-bold text-gray-900">MixedRoots</span>
         </div>
-      </main>
-      <footer className="row-start-3 flex gap-[24px] flex-wrap items-center justify-center">
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/file.svg"
-            alt="File icon"
-            width={16}
-            height={16}
-          />
-          Learn
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/window.svg"
-            alt="Window icon"
-            width={16}
-            height={16}
-          />
-          Examples
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/globe.svg"
-            alt="Globe icon"
-            width={16}
-            height={16}
-          />
-          Go to nextjs.org →
-        </a>
+        <nav className="ml-auto flex gap-4 sm:gap-6">
+          <Link
+            className="text-sm font-medium hover:text-blue-600 transition-colors"
+            href="/auth/signin"
+          >
+            Sign In
+          </Link>
+        </nav>
+      </header>
+
+      {/* Hero Section */}
+      <section className="py-20 px-4 text-center">
+        <div className="max-w-4xl mx-auto">
+          <div className="flex justify-center mb-8 space-x-2">
+            <ReactCountryFlag countryCode="KR" svg style={{ width: '2em', height: '2em' }} />
+            <span className="text-3xl">+</span>
+            <ReactCountryFlag countryCode="BR" svg style={{ width: '2em', height: '2em' }} />
+            <span className="text-3xl">=</span>
+            <span className="text-2xl">✨</span>
+          </div>
+          
+          <h1 className="text-5xl font-bold text-gray-900 mb-6">
+            Find Your <span className="text-blue-600">Multicultural</span> Community
+          </h1>
+          
+          <p className="text-xl text-gray-600 mb-8 max-w-2xl mx-auto">
+            Connect with people who share your unique multicultural background. 
+            Share stories, find community, and celebrate the beauty of mixed heritage.
+          </p>
+          
+          <Link
+            href="/auth/signin"
+            className="inline-flex items-center px-8 py-4 bg-blue-600 text-white font-medium rounded-lg hover:bg-blue-700 transition-colors text-lg"
+          >
+            Start Your Journey
+          </Link>
+        </div>
+      </section>
+
+      {/* Features Section */}
+      <section className="py-20 px-4 bg-white">
+        <div className="max-w-6xl mx-auto">
+          <h2 className="text-3xl font-bold text-center text-gray-900 mb-16">
+            Built for Multicultural Experiences
+          </h2>
+          
+          <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
+            <div className="text-center p-6">
+              <div className="w-16 h-16 bg-blue-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                <Globe className="h-8 w-8 text-blue-600" />
+              </div>
+              <h3 className="text-xl font-semibold mb-2">Heritage Profiles</h3>
+              <p className="text-gray-600">
+                Showcase your unique cultural combination with flag displays and personal stories.
+              </p>
+            </div>
+            
+            <div className="text-center p-6">
+              <div className="w-16 h-16 bg-purple-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                <MapPin className="h-8 w-8 text-purple-600" />
+              </div>
+              <h3 className="text-xl font-semibold mb-2">Local Discovery</h3>
+              <p className="text-gray-600">
+                Find multicultural community members in your city and nearby areas.
+              </p>
+            </div>
+            
+            <div className="text-center p-6">
+              <div className="w-16 h-16 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                <MessageCircle className="h-8 w-8 text-green-600" />
+              </div>
+              <h3 className="text-xl font-semibold mb-2">Story Sharing</h3>
+              <p className="text-gray-600">
+                Share funny moments, cultural confusions, and identity wins with those who understand.
+              </p>
+            </div>
+            
+            <div className="text-center p-6">
+              <div className="w-16 h-16 bg-orange-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                <Users className="h-8 w-8 text-orange-600" />
+              </div>
+              <h3 className="text-xl font-semibold mb-2">Real Connections</h3>
+              <p className="text-gray-600">
+                Build meaningful relationships with people who share similar multicultural experiences.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Examples Section */}
+      <section className="py-20 px-4 bg-gray-50">
+        <div className="max-w-4xl mx-auto text-center">
+          <h2 className="text-3xl font-bold text-gray-900 mb-12">
+            Celebrate Your Unique Heritage
+          </h2>
+          
+          <div className="grid md:grid-cols-3 gap-6">
+            <div className="bg-white p-6 rounded-lg shadow-sm">
+              <div className="flex justify-center space-x-2 mb-4">
+                <ReactCountryFlag countryCode="IN" svg style={{ width: '1.5em', height: '1.5em' }} />
+                <span className="text-lg">+</span>
+                <ReactCountryFlag countryCode="GB" svg style={{ width: '1.5em', height: '1.5em' }} />
+              </div>
+              <p className="text-sm text-gray-600">
+                "Growing up Indian-British, I never knew where I fit in. Now I've found my tribe!"
+              </p>
+            </div>
+            
+            <div className="bg-white p-6 rounded-lg shadow-sm">
+              <div className="flex justify-center space-x-2 mb-4">
+                <ReactCountryFlag countryCode="MX" svg style={{ width: '1.5em', height: '1.5em' }} />
+                <span className="text-lg">+</span>
+                <ReactCountryFlag countryCode="JP" svg style={{ width: '1.5em', height: '1.5em' }} />
+              </div>
+              <p className="text-sm text-gray-600">
+                "Mexican-Japanese heritage felt isolating until I found others who get the complexity."
+              </p>
+            </div>
+            
+            <div className="bg-white p-6 rounded-lg shadow-sm">
+              <div className="flex justify-center space-x-2 mb-4">
+                <ReactCountryFlag countryCode="NG" svg style={{ width: '1.5em', height: '1.5em' }} />
+                <span className="text-lg">+</span>
+                <ReactCountryFlag countryCode="FR" svg style={{ width: '1.5em', height: '1.5em' }} />
+              </div>
+              <p className="text-sm text-gray-600">
+                "Being Nigerian-French in America was lonely. MixedRoots changed everything."
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* CTA Section */}
+      <section className="py-20 px-4 bg-blue-600 text-white text-center">
+        <div className="max-w-3xl mx-auto">
+          <h2 className="text-3xl font-bold mb-6">
+            Ready to Connect with Your Community?
+          </h2>
+          <p className="text-xl mb-8 opacity-90">
+            Join thousands of multicultural individuals sharing their stories and building connections.
+          </p>
+          <Link
+            href="/auth/signin"
+            className="inline-flex items-center px-8 py-4 bg-white text-blue-600 font-medium rounded-lg hover:bg-gray-100 transition-colors text-lg"
+          >
+            Get Started - It's Free
+          </Link>
+        </div>
+      </section>
+
+      {/* Footer */}
+      <footer className="py-8 px-4 bg-gray-900 text-white text-center">
+        <div className="max-w-4xl mx-auto">
+          <div className="flex items-center justify-center space-x-2 mb-4">
+            <Globe className="h-6 w-6" />
+            <span className="text-xl font-bold">MixedRoots</span>
+          </div>
+          <p className="text-gray-400">
+            Celebrating multicultural identity and building global community.
+          </p>
+        </div>
       </footer>
     </div>
-  );
+  )
 }
